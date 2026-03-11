@@ -6,11 +6,11 @@
     <title>To-Do</title>
 </head>
 <body>
-    <h1>TO-DO</h1>
+    <h1>TO-DO LIST</h1>
     <div class="container">
         <div class="left">
             <input type="text" id="todoInput" placeholder="Enter new task....">
-            <button id="btn">Add New Item</button>
+            <button id="btn"><b>Add New Item</b></button>
         </div>
         <div class="right">
             <ul id="crossed_off">
@@ -55,10 +55,15 @@
     }
     .right{
         width: 50%;
+        background-color: aquamarine;
     }
     .deleteBtn{
         background-color: red;
     }
+    #btn{
+        background-color: aqua;
+    }
+
 
 </style>
 
@@ -84,7 +89,11 @@
         let newItem = document.getElementById("todoInput").value; //get the text from the input
         let newTask = document.createElement("li"); //create a new empty <li> element
         newTask.textContent = newItem;
-        
+        document.getElementById("todoInput").value = "";
+        if(newItem === ""){
+            return;
+        }
+
         let newDelButton = document.createElement("button");
         newDelButton.textContent = "X";
         newDelButton.style.backgroundColor = "red";
