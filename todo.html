@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do</title>
+</head>
+<body>
+    <h1>TO-DO</h1>
+    <ul id="crossed_off">
+        <li class="very_urgent">Waking Up</li>
+        <li class="very_urgent">Brushing Your Teeth</li>
+        <li id="less_urgent">Having Breakfast</li>
+        <li id="moderate_urgent">Taking a Shower</li>
+        <li class="very_urgent">Go to the School</li>
+    </ul>
+
+</body>
+
+<style>
+    h1{
+        color: red;
+        text-align: center;
+    }
+    body{
+        text-align: center;
+    }
+    ul{
+        display: inline-block;
+        text-align: left;
+        list-style-type: square;
+    }
+    .very_urgent{
+        color: red;
+    }
+    #moderate_urgent{
+        color: blue;
+    }
+    #less_urgent{
+        color: green;
+    }
+</style>
+
+<script>
+    document.getElementById("crossed_off").addEventListener("click", function(e){
+        if(e.target.tagName === "LI"){
+            if(e.target.style.textDecoration === "line-through"){
+                e.target.style.textDecoration = "none";
+            }
+            else{
+                e.target.style.textDecoration = "line-through";
+            }
+        }
+    });
+</script>
+
+</html>
