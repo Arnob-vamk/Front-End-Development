@@ -7,13 +7,21 @@
 </head>
 <body>
     <h1>TO-DO</h1>
-    <ul id="crossed_off">
-        <li class="very_urgent">Waking Up</li>
-        <li class="very_urgent">Brushing Your Teeth</li>
-        <li id="less_urgent">Having Breakfast</li>
-        <li id="moderate_urgent">Taking a Shower</li>
-        <li class="very_urgent">Go to the School</li>
-    </ul>
+    <div class="container">
+        <div class="left">
+            <input type="text" id="todoInput" placeholder="Enter new task....">
+            <button id="btn">Add New Item</button>
+        </div>
+        <div class="right">
+            <ul id="crossed_off">
+                <li class="very_urgent">Waking Up <button class="deleteBtn">X</button></li>
+                <li class="very_urgent">Brushing Your Teeth <button class="deleteBtn">X</button></li>
+                <li id="less_urgent">Having Breakfast <button class="deleteBtn">X</button></li>
+                 <li id="moderate_urgent">Taking a Shower <button class="deleteBtn">X</button></li>
+                <li class="very_urgent">Go to the School <button class="deleteBtn">X</button></li>
+            </ul>
+        </div>
+    </div>
 
 </body>
 
@@ -39,6 +47,19 @@
     #less_urgent{
         color: green;
     }
+    .container{
+        display: flex;
+    }
+    .left{
+        width: 50%;
+    }
+    .right{
+        width: 50%;
+    }
+    .deleteBtn{
+        background-color: red;
+    }
+
 </style>
 
 <script>
@@ -52,6 +73,32 @@
             }
         }
     });
+
+    document.getElementById("crossed_off").addEventListener("click", function(e){
+        if(e.target.tagName === "BUTTON"){
+            e.target.parentElement.remove();
+        }
+    })
+
+    document.getElementById("btn").addEventListener("click", ()=>{
+        let newItem = document.getElementById("todoInput").value; //get the text from the input
+        let newTask = document.createElement("li"); //create a new empty <li> element
+        newTask.textContent = newItem;
+        
+        let newDelButton = document.createElement("button");
+        newDelButton.textContent = "X";
+        newDelButton.style.backgroundColor = "red";
+        newDelButton.addEventListener("click", function(e){
+            e.target.parentElement.remove();
+        });
+        
+        newTask.appendChild(newDelButton);
+        document.getElementById("crossed_off").appendChild(newTask); 
+    });
+
+    
+
+
 </script>
 
 </html>
