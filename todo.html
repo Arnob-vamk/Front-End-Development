@@ -78,13 +78,22 @@
     </div>
 
     <script>
-        const todoItems = [
+        let todoItems = [
             { task: 'Waking Up',        priority: 'high' },
             { task: 'Brushing Teeth',   priority: 'high' },
             { task: 'Having Breakfast', priority: 'low'  },
             { task: 'Taking a Shower',  priority: 'mid'  },
             { task: 'Go to School',     priority: 'high' }
         ];
+
+        function saveToLocalStorage(){
+            localStorage.setItem('todos', JSON.stringify(todoItems));
+        }
+
+        const savedTodos = localStorage.getItem('todos');
+        if(savedTodos !== null){
+            todoItems = JSON.parse(savedTodos);
+        }
 
         const todoList = document.getElementById('todoList');
 
@@ -133,6 +142,7 @@
                 let li = e.target.parentElement;
                 let index = parseInt(li.dataset.index);
                 todoItems.splice(index, 1); 
+                saveToLocalStorage();
                 renderTodoList();           
                 return;
             }
@@ -156,6 +166,8 @@
             }
 
             todoItems.push({ task: newTask, priority: priority });
+            saveToLocalStorage();
+            renderTodoList();
 
             renderTodoList();
 
