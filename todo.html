@@ -2,112 +2,166 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-Do</title>
+    <title>Todo List</title>
+    <style>
+        h1 {
+            color: red;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            width: 100%;
+        }
+        .left {
+            width: 50%;
+            padding: 20px;
+            background-color: #FFF4A3;
+        }
+        .right {
+            width: 50%;
+            padding: 20px;
+            background-color: #FFC0C7;
+        }
+        ul {
+            list-style-type: square;
+        }
+        .priority-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            margin-right: 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+            color: white;
+        }
+        .priority-high { background-color: #ff4444; }
+        .priority-mid  { background-color: #ffa500; }
+        .priority-low  { background-color: #4CAF50; }
+        .task-text {
+            cursor: pointer;
+        }
+        .delete-btn {
+            margin-left: 10px;
+            padding: 2px 8px;
+            background-color: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .delete-btn:hover {
+            background-color: #cc0000;
+        }
+        select {
+            padding: 5px;
+            margin-left: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+    </style>
 </head>
 <body>
-    <h1>TO-DO LIST</h1>
+    <h1>Todo List</h1>
     <div class="container">
         <div class="left">
-            <input type="text" id="todoInput" placeholder="Enter new task....">
-            <button id="btn"><b>Add New Item</b></button>
+            <input type="text" id="todoInput" placeholder="Enter new task...">
+            <select id="prioritySelect">
+                <option value="low">Low</option>
+                <option value="mid" selected>Mid</option>
+                <option value="high">High</option>
+            </select>
+            <button id="addBtn">Add New Item</button>
         </div>
         <div class="right">
-            <ul id="crossed_off">
-                <li class="very_urgent">Waking Up <button class="deleteBtn">X</button></li>
-                <li class="very_urgent">Brushing Your Teeth <button class="deleteBtn">X</button></li>
-                <li id="less_urgent">Having Breakfast <button class="deleteBtn">X</button></li>
-                 <li id="moderate_urgent">Taking a Shower <button class="deleteBtn">X</button></li>
-                <li class="very_urgent">Go to the School <button class="deleteBtn">X</button></li>
-            </ul>
+            <ul id="todoList"></ul>
         </div>
     </div>
 
-</body>
+    <script>
+        const todoItems = [
+            { task: 'Waking Up',        priority: 'high' },
+            { task: 'Brushing Teeth',   priority: 'high' },
+            { task: 'Having Breakfast', priority: 'low'  },
+            { task: 'Taking a Shower',  priority: 'mid'  },
+            { task: 'Go to School',     priority: 'high' }
+        ];
 
-<style>
-    h1{
-        color: red;
-        text-align: center;
-    }
-    body{
-        text-align: center;
-    }
-    ul{
-        display: inline-block;
-        text-align: left;
-        list-style-type: square;
-    }
-    .very_urgent{
-        color: red;
-    }
-    #moderate_urgent{
-        color: blue;
-    }
-    #less_urgent{
-        color: green;
-    }
-    .container{
-        display: flex;
-    }
-    .left{
-        width: 50%;
-    }
-    .right{
-        width: 50%;
-        background-color: aquamarine;
-    }
-    .deleteBtn{
-        background-color: red;
-    }
-    #btn{
-        background-color: aqua;
-    }
+        const todoList = document.getElementById('todoList');
 
+        function getPriorityValue(priority) {
+            if (priority === 'high') return 1;
+            if (priority === 'mid')  return 2;
+            if (priority === 'low')  return 3;
+        }
 
-</style>
+        function renderTodoList() {
+            todoList.innerHTML = '';
 
-<script>
-    document.getElementById("crossed_off").addEventListener("click", function(e){
-        if(e.target.tagName === "LI"){
-            if(e.target.style.textDecoration === "line-through"){
-                e.target.style.textDecoration = "none";
+            todoItems.sort(function(a, b) {
+                return getPriorityValue(a.priority) - getPriorityValue(b.priority);
+            });
+
+            todoItems.forEach(function(item, index) {
+                let li = document.createElement('li');
+                li.dataset.index = index; 
+
+                let badge = document.createElement('span');
+                badge.textContent = item.priority.toUpperCase();
+                badge.className = 'priority-badge priority-' + item.priority;
+
+                let taskText = document.createElement('span');
+                taskText.textContent = item.task;
+                taskText.className = 'task-text';
+
+                let deleteBtn = document.createElement('button');
+                deleteBtn.textContent = '✕';
+                deleteBtn.className = 'delete-btn';
+
+                li.appendChild(badge);
+                li.appendChild(taskText);
+                li.appendChild(deleteBtn);
+
+                todoList.appendChild(li);
+            });
+        }
+
+        renderTodoList();
+
+        todoList.addEventListener('click', function(e) {
+            
+            if (e.target.classList.contains('delete-btn')) {
+                let li = e.target.parentElement;
+                let index = parseInt(li.dataset.index);
+                todoItems.splice(index, 1); 
+                renderTodoList();           
+                return;
             }
-            else{
-                e.target.style.textDecoration = "line-through";
+
+            if (e.target.classList.contains('task-text')) {
+                if (e.target.style.textDecoration === 'line-through') {
+                    e.target.style.textDecoration = 'none';
+                } else {
+                    e.target.style.textDecoration = 'line-through';
+                }
             }
-        }
-    });
-
-    document.getElementById("crossed_off").addEventListener("click", function(e){
-        if(e.target.tagName === "BUTTON"){
-            e.target.parentElement.remove();
-        }
-    })
-
-    document.getElementById("btn").addEventListener("click", ()=>{
-        let newItem = document.getElementById("todoInput").value; //get the text from the input
-        let newTask = document.createElement("li"); //create a new empty <li> element
-        newTask.textContent = newItem;
-        document.getElementById("todoInput").value = "";
-        if(newItem === ""){
-            return;
-        }
-
-        let newDelButton = document.createElement("button");
-        newDelButton.textContent = "X";
-        newDelButton.style.backgroundColor = "red";
-        newDelButton.addEventListener("click", function(e){
-            e.target.parentElement.remove();
         });
-        
-        newTask.appendChild(newDelButton);
-        document.getElementById("crossed_off").appendChild(newTask); 
-    });
 
-    
+        document.getElementById('addBtn').addEventListener('click', function() {
+            let newTask = document.getElementById('todoInput').value.trim();
+            let priority = document.getElementById('prioritySelect').value;
 
+            if (newTask === '') {
+                alert('Please enter a task!');
+                return;
+            }
 
-</script>
+            todoItems.push({ task: newTask, priority: priority });
 
+            renderTodoList();
+
+            document.getElementById('todoInput').value = '';
+            document.getElementById('prioritySelect').value = 'mid';
+        });
+    </script>
+</body>
 </html>
